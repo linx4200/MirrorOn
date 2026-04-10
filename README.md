@@ -12,12 +12,12 @@ Default shortcut: `Control + Command + M`
 ## Requirements
 
 - macOS 14 or later
-- Xcode command line tools
+- Xcode 26 or later
 
-## Run locally
+## Open In Xcode
 
 ```bash
-swift run MirrorOn
+open MirrorOn.xcodeproj
 ```
 
 ## Build a DMG
@@ -30,3 +30,9 @@ The script creates:
 
 - `dist/build/MirrorOn.app`
 - `dist/MirrorOn.dmg`
+
+## Command Line Build
+
+```bash
+xcodebuild -project MirrorOn.xcodeproj -scheme MirrorOn -configuration Debug build
+```
