@@ -1,49 +1,51 @@
 # MirrorOn
 
-MirrorOn is a macOS menu bar utility built with Swift and SwiftUI.
+<p align="center">
+  <img src="Support/AppIcon-source.png" alt="MirrorOn icon" width="128">
+</p>
 
-It has one job:
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-- When an external monitor is connected, toggle whether it mirrors the built-in display.
-- Expose the same action through a global shortcut.
+MirrorOn is a lightweight macOS menu bar utility for quickly toggling whether your external display mirrors your built-in display.
+
+- Lives in the menu bar
+- Toggles mirroring with one click
+- Supports a global shortcut
 
 Default shortcut: `Control + Command + M`
 
-## Requirements
+## Download
 
-- macOS 14 or later
-- Xcode 26 or later
+Download the latest DMG from this repository's GitHub Releases page.
 
-## Open In Xcode
+## How It Works
 
-```bash
-open MirrorOn.xcodeproj
-```
+When an external monitor is connected, MirrorOn lets you switch between:
 
-## Build a DMG
+- Mirroring the built-in display
+- Using the external display without mirroring
 
-```bash
-./scripts/build_dmg.sh
-```
+You can trigger the same action from the menu bar or with the global shortcut.
 
-The script creates:
+## Opening the Downloaded App on macOS
 
-- `dist/build/MirrorOn.app`
-- `dist/MirrorOn.dmg`
+If you download `MirrorOn.dmg` from GitHub and macOS blocks the app, that is expected for the current unsigned release.
 
-## Publish on GitHub
+You can open it with one of these methods:
 
-This repository includes a GitHub Actions workflow at `.github/workflows/release.yml`.
+1. Open the DMG and drag `MirrorOn.app` into `Applications`.
+2. In Finder, go to `Applications`.
+3. Right-click `MirrorOn.app` and choose `Open`.
+4. Click `Open` again in the confirmation dialog.
 
-- Pushing a tag like `v1.0.0` builds the app on GitHub Actions and uploads `MirrorOn-v1.0.0.dmg` to a GitHub Release automatically.
-- Running the workflow manually from the Actions tab builds the DMG and stores it as a workflow artifact for download.
+If macOS still prevents launch:
 
-Example release flow:
+1. Open `System Settings`.
+2. Go to `Privacy & Security`.
+3. Scroll to the security section near the bottom.
+4. Click `Open Anyway` for `MirrorOn`.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+Only do this if you downloaded the app from a source you trust, such as this repository's GitHub Releases page.
 
 ## Distribution Note
 
@@ -53,8 +55,6 @@ The current build is suitable for sharing through GitHub Releases, but it is not
 - macOS Gatekeeper may warn external users when they try to open it.
 - For smooth public distribution, the next step is adding `Developer ID` signing and notarization.
 
-## Command Line Build
+## For Developers
 
-```bash
-xcodebuild -project MirrorOn.xcodeproj -scheme MirrorOn -configuration Debug build
-```
+Development, build, packaging, and release details live in [DEVELOPMENT.md](DEVELOPMENT.md).
