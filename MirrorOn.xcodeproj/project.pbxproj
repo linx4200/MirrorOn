@@ -14,6 +14,7 @@
 		A00000000000000000000018 /* ApplicationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A00000000000000000000022 /* ApplicationServices.framework */; };
 		A00000000000000000000019 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A00000000000000000000023 /* Carbon.framework */; };
 		A0000000000000000000001A /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000A /* AppIcon.icns */; };
+		A0000000000000000000001B /* StatusBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000B /* StatusBarIcon.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +28,7 @@
 		A00000000000000000000008 /* build_dmg.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build_dmg.sh; sourceTree = "<group>"; };
 		A00000000000000000000009 /* MirrorOn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MirrorOn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0000000000000000000000A /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		A0000000000000000000000B /* StatusBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = StatusBarIcon.png; sourceTree = "<group>"; };
 		A00000000000000000000021 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		A00000000000000000000022 /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
 		A00000000000000000000023 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
@@ -76,6 +78,7 @@
 			sourceTree = SOURCE_ROOT;
 			children = (
 				A0000000000000000000000A /* AppIcon.icns */,
+				A0000000000000000000000B /* StatusBarIcon.png */,
 				A00000000000000000000007 /* Info.plist */,
 			);
 		};
@@ -163,6 +166,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0000000000000000000001A /* AppIcon.icns in Resources */,
+				A0000000000000000000001B /* StatusBarIcon.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

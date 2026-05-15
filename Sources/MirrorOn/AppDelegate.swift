@@ -19,7 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.title = "MirrorOn"
+        configureStatusItemButton()
         statusItem.button?.toolTip = "Toggle built-in display mirroring"
 
         toggleMirrorItem.target = self
@@ -53,6 +53,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &cancellables)
 
         updateMenu()
+    }
+
+    private func configureStatusItemButton() {
+        guard let button = statusItem.button else { return }
+
+        if let iconURL = Bundle.main.url(forResource: "StatusBarIcon", withExtension: "png"),
+           let icon = NSImage(contentsOf: iconURL) {
+            icon.isTemplate = true
+            icon.size = NSSize(width: 18, height: 18)
+            button.image = icon
+            button.imagePosition = .imageOnly
+            button.title = ""
+            button.setAccessibilityLabel("MirrorOn")
+            return
+        }
+
+        button.title = "MirrorOn"
     }
 
     @objc

@@ -7,6 +7,7 @@ BUILD_DIR="$ROOT_DIR/dist/build"
 APP_DIR="$BUILD_DIR/MirrorOn.app"
 STAGING_DIR="$ROOT_DIR/dist/staging"
 DMG_PATH="$ROOT_DIR/dist/MirrorOn.dmg"
+ICON_PATH="$ROOT_DIR/Support/AppIcon.icns"
 
 rm -rf "$BUILD_DIR" "$STAGING_DIR" "$ARCHIVE_DIR"
 mkdir -p "$BUILD_DIR" "$STAGING_DIR"
@@ -31,5 +32,12 @@ hdiutil create \
   -ov \
   -format UDZO \
   "$DMG_PATH"
+
+if [[ -f "$ICON_PATH" ]]; then
+  /usr/bin/sips -i "$ICON_PATH" >/dev/null
+  /usr/bin/DeRez -only icns "$ICON_PATH" > "$ROOT_DIR/dist/dmg-icon.rsrc"
+  /usr/bin/Rez -append "$ROOT_DIR/dist/dmg-icon.rsrc" -o "$DMG_PATH"
+  /usr/bin/SetFile -a C "$DMG_PATH"
+fi
 
 echo "Created $DMG_PATH"
