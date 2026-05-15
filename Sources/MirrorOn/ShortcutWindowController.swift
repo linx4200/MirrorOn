@@ -8,7 +8,7 @@ final class ShortcutWindowController: NSWindowController {
         let hostingController = NSHostingController(rootView: contentView)
 
         let window = NSWindow(contentViewController: hostingController)
-        window.title = "MirrorOn Shortcut"
+        window.title = L10n.shortcutWindowTitle
         window.styleMask = [.titled, .closable, .miniaturizable]
         window.setContentSize(NSSize(width: 360, height: 180))
         window.center()
@@ -28,10 +28,10 @@ private struct ShortcutSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Global Shortcut")
+            Text(L10n.globalShortcut)
                 .font(.headline)
 
-            Text("Click the field and press a key combination with at least one modifier.")
+            Text(L10n.shortcutHelp)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -45,17 +45,17 @@ private struct ShortcutSettingsView: View {
             .frame(height: 30)
 
             HStack {
-                Text("Current: \(shortcutManager.shortcut.displayString)")
+                Text(L10n.currentShortcut(shortcutManager.shortcut.displayString))
                     .foregroundStyle(.secondary)
 
                 Spacer()
 
-                Button("Reset Default") {
+                Button(L10n.resetDefault) {
                     shortcutManager.resetToDefault()
                 }
             }
 
-            Text("Default shortcut: \(Shortcut.default.displayString)")
+            Text(L10n.defaultShortcut(Shortcut.default.displayString))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

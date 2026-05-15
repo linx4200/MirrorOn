@@ -104,7 +104,7 @@ final class ShortcutRecorderField: NSTextField {
     }
 
     private func updatePresentation() {
-        placeholderString = "Click to record"
-        stringValue = isRecording ? "Type shortcut" : currentDisplayString
+        placeholderString = L10n.clickToRecord
+        stringValue = isRecording ? L10n.typeShortcut : currentDisplayString
     }
 }

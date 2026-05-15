@@ -6,7 +6,7 @@ final class DisplayMirrorController: ObservableObject {
     @Published private(set) var hasBuiltInDisplay = false
     @Published private(set) var hasExternalDisplay = false
     @Published private(set) var isMirroring = false
-    @Published private(set) var statusText = "Detecting displays..."
+    @Published private(set) var statusText = L10n.detectingDisplays
 
     var canToggleMirroring: Bool {
         hasBuiltInDisplay && hasExternalDisplay
@@ -26,7 +26,7 @@ final class DisplayMirrorController: ObservableObject {
     func toggleMirroring() -> String? {
         guard let builtInDisplay = builtInDisplay else {
             refreshState()
-            return "No built-in display was detected."
+            return L10n.noBuiltInDisplayDetectedAction
         }
 
         let externalDisplays = currentExternalDisplays(builtInDisplay: builtInDisplay)
@@ -40,7 +40,7 @@ final class DisplayMirrorController: ObservableObject {
         )
         guard !externalDisplays.isEmpty else {
             refreshState()
-            return "No external display is connected."
+            return L10n.noExternalDisplayConnectedAction
         }
 
         let result = applyMirroring(
@@ -52,7 +52,7 @@ final class DisplayMirrorController: ObservableObject {
         refreshState()
 
         guard result == .success else {
-            return "Failed to change mirroring (\(result.rawValue))."
+            return L10n.failedToChangeMirroring(result.rawValue)
         }
 
         return nil
@@ -64,7 +64,7 @@ final class DisplayMirrorController: ObservableObject {
             hasBuiltInDisplay = false
             hasExternalDisplay = false
             isMirroring = false
-            statusText = "No built-in display detected."
+            statusText = L10n.noBuiltInDisplayDetectedStatus
             onStateChange?()
             return
         }
@@ -76,9 +76,9 @@ final class DisplayMirrorController: ObservableObject {
         isMirroring = !externalDisplays.isEmpty && externalDisplays.allSatisfy { CGDisplayMirrorsDisplay($0) == builtInDisplay }
 
         if externalDisplays.isEmpty {
-            statusText = "Connect an external display to use mirroring."
+            statusText = L10n.connectExternalDisplay
         } else {
-            statusText = isMirroring ? "External display mirrors the built-in display." : "External display is extended."
+            statusText = isMirroring ? L10n.externalDisplayMirrorsBuiltIn : L10n.externalDisplayExtended
         }
 
         log(

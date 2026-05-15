@@ -15,6 +15,7 @@
 		A00000000000000000000019 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A00000000000000000000023 /* Carbon.framework */; };
 		A0000000000000000000001A /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000A /* AppIcon.icns */; };
 		A0000000000000000000001B /* StatusBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000B /* StatusBarIcon.png */; };
+		A0000000000000000000001C /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000C /* Localization.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +30,7 @@
 		A00000000000000000000009 /* MirrorOn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MirrorOn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0000000000000000000000A /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		A0000000000000000000000B /* StatusBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = StatusBarIcon.png; sourceTree = "<group>"; };
+		A0000000000000000000000C /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		A00000000000000000000021 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		A00000000000000000000022 /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
 		A00000000000000000000023 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
@@ -67,6 +69,7 @@
 				A00000000000000000000001 /* AppDelegate.swift */,
 				A00000000000000000000002 /* DisplayMirrorController.swift */,
 				A00000000000000000000003 /* MirrorOnApp.swift */,
+				A0000000000000000000000C /* Localization.swift */,
 				A00000000000000000000004 /* ShortcutManager.swift */,
 				A00000000000000000000005 /* ShortcutRecorderView.swift */,
 				A00000000000000000000006 /* ShortcutWindowController.swift */,
@@ -180,6 +183,7 @@
 				A00000000000000000000011 /* AppDelegate.swift in Sources */,
 				A00000000000000000000012 /* DisplayMirrorController.swift in Sources */,
 				A00000000000000000000013 /* MirrorOnApp.swift in Sources */,
+				A0000000000000000000001C /* Localization.swift in Sources */,
 				A00000000000000000000014 /* ShortcutManager.swift in Sources */,
 				A00000000000000000000015 /* ShortcutRecorderView.swift in Sources */,
 				A00000000000000000000016 /* ShortcutWindowController.swift in Sources */,

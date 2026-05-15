@@ -207,15 +207,15 @@ private enum KeyCodeFormatter {
         case kVK_ANSI_7: return "7"
         case kVK_ANSI_8: return "8"
         case kVK_ANSI_9: return "9"
-        case kVK_Space: return "Space"
-        case kVK_Return: return "Return"
-        case kVK_Escape: return "Esc"
+        case kVK_Space: return L10n.spaceKey
+        case kVK_Return: return L10n.returnKey
+        case kVK_Escape: return L10n.escapeKey
         case kVK_LeftArrow: return "←"
         case kVK_RightArrow: return "→"
         case kVK_UpArrow: return "↑"
         case kVK_DownArrow: return "↓"
         default:
-            return "Key \(keyCode)"
+            return L10n.unnamedKey(keyCode)
         }
     }
 }

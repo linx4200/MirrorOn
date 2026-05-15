@@ -11,7 +11,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let summaryItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private let toggleMirrorItem = NSMenuItem(title: "", action: #selector(toggleMirroring), keyEquivalent: "")
     private let shortcutItem = NSMenuItem(title: "", action: #selector(openShortcutSettings), keyEquivalent: "")
-    private let quitItem = NSMenuItem(title: "Quit MirrorOn", action: #selector(quit), keyEquivalent: "q")
+    private let quitItem = NSMenuItem(title: L10n.quitMirrorOn, action: #selector(quit), keyEquivalent: "q")
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         configureStatusItemButton()
-        statusItem.button?.toolTip = "Toggle built-in display mirroring"
+        statusItem.button?.toolTip = L10n.statusItemToolTip
 
         toggleMirrorItem.target = self
         shortcutItem.target = self
@@ -98,10 +98,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         summaryItem.title = displayController.statusText
         summaryItem.isEnabled = false
 
-        toggleMirrorItem.title = displayController.isMirroring ? "Disable Mirroring" : "Enable Mirroring"
+        toggleMirrorItem.title = displayController.isMirroring ? L10n.disableMirroring : L10n.enableMirroring
         toggleMirrorItem.isEnabled = displayController.canToggleMirroring
 
-        shortcutItem.title = "Shortcut… (\(shortcutManager.shortcut.displayString))"
+        shortcutItem.title = L10n.shortcutMenuItem(shortcutManager.shortcut.displayString)
+        quitItem.title = L10n.quitMirrorOn
         statusItem.button?.appearsDisabled = !displayController.canToggleMirroring
         statusItem.button?.toolTip = displayController.statusText
     }
