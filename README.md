@@ -1,7 +1,7 @@
 # MirrorOn
 
-<p align="center">
-  <img src="Support/AppIcon-source.png" alt="MirrorOn icon" width="128">
+<p>
+  <img src="docs/images/mirror-on-cover.png" alt="MirrorOn Introduction" width="800">
 </p>
 
 [English](README.md) | [简体中文](README.zh-CN.md)
